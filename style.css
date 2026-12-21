@@ -64,6 +64,7 @@ body{
     border-radius:30px;
     cursor:pointer;
     transition:.3s;
+    text-decoration:none;
 }
 
 .signup{
@@ -74,6 +75,7 @@ body{
     border-radius:30px;
     cursor:pointer;
     transition:.3s;
+    text-decoration:none;
 }
 
 .signup:hover{
@@ -589,4 +591,9 @@ margin:15px 0;
 .price-card .btn1{
 display:inline-block;
 margin-top:20px;
+}
+
+.blog-card .btn1{
+display:inline-block;
+margin:0 0 25px;
 }

@@ -1,0 +1,14 @@
+{
+  "name": "nextora-api",
+  "version": "1.0.0",
+  "description": " REST API with Express for the Nextora project (blogs resource)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "server": "^1.0.42"
+  }
+}
