@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Blogs | Nextora</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<div class="logo">Nextora.</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="buttons">
+<a href="login.html" class="login">Log In</a>
+<a href="signup.html" class="signup">Sign Up</a>
+</div>
+</nav>
+</header>
+
+<section class="admin-page">
+
+<h1>Manage Blogs</h1>
+<p>Add, edit or delete blogs. Changes are saved in the database.</p>
+
+<form id="blogForm" class="admin-form" novalidate>
+<h2 id="formTitle">Add New Blog</h2>
+
+<input type="text" id="title" placeholder="Title (3-100 characters)" minlength="3" maxlength="100" required>
+
+<textarea id="description" placeholder="Short description (10-300 characters)" minlength="10" maxlength="300" required></textarea>
+
+<select id="image">
+<option value="images/blog1.svg">Image: Web design</option>
+<option value="images/blog2.svg">Image: SEO</option>
+<option value="images/blog3.svg">Image: Responsive</option>
+</select>
+
+<input type="text" id="author" placeholder="Author (optional)" maxlength="50">
+
+<p id="formMessage" class="form-message"></p>
+
+<div class="form-actions">
+<button type="submit" id="saveBtn">Add Blog</button>
+<button type="button" id="cancelEdit" class="cancel" hidden>Cancel</button>
+</div>
+</form>
+
+<h2 class="list-heading">All Blogs</h2>
+<div id="blogList" class="admin-list"></div>
+
+</section>
+
+<footer>
+<p>© 2026 Nextora. All Rights Reserved.</p>
+</footer>
+
+<script src="admin.js"></script>
+</body>
+</html>

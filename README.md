@@ -1,24 +1,29 @@
 # Nextora
 
-Responsive multi-page website (HTML, CSS, JavaScript) plus a **REST API built with Express** (Task 02).
+Responsive multi-page website (HTML, CSS, JavaScript) with a **REST API built with Express** (Task 02) that stores data in a **MongoDB database** (Task 03).
 
 ## Project structure
 
 ```
-nextora/
-├── index.html, about.html, ... (website pages)
-├── style.css, script.js, blog.js
+Landing-page-website/
+├── README.md
+├── index.html, about.html, blog.html, ... (website pages)
+├── admin.html, admin.js, admin.css   <- add / edit / delete blogs
+├── blog.js                           <- blog page reads blogs from the API
+├── style.css, script.js
 ├── images/
-└── server/            <- Task 02: REST API with Express
-    ├── server.js
+└── server/
+    ├── server.js                     <- Express API
+    ├── models/Blog.js                <- Mongoose schema
     └── package.json
 ```
 
-## Run the website
+## What you need
 
-Open `index.html` with VS Code Live Server.
+- Node.js
+- MongoDB running locally (default `mongodb://127.0.0.1:27017/nextora`), or a MongoDB Atlas link
 
-## Run the API (Task 02)
+## Run the API
 
 ```bash
 cd server
@@ -26,40 +31,59 @@ npm install
 npm start
 ```
 
-API runs at `http://localhost:3000`. The blog page (`blog.html`) loads its cards from this API when it is running, and falls back to the built-in static cards when it is not.
+You should see `MongoDB connected` and `API running on http://localhost:3000`.
 
-## Endpoints (resource: blogs)
+To use Atlas or another database, set the link before starting:
+
+```bash
+# Windows (CMD)
+set MONGODB_URI=your-connection-string
+# Mac / Linux / Git Bash
+export MONGODB_URI=your-connection-string
+```
+
+On first start an empty database gets 3 starter blogs.
+
+## Run the website
+
+Open `blog.html` or `admin.html` with VS Code Live Server (the API must be running).
+
+- `blog.html` shows the blogs from the database.
+- `admin.html` lets you add, edit and delete blogs.
+- Data stays after the server restarts, because it lives in MongoDB.
+
+## Schema (Blog)
+
+| Field | Type | Rules |
+|-------|------|-------|
+| title | String | required, 3-100 characters |
+| description | String | required, 10-300 characters |
+| image | String | optional, must start with `images/` or `http(s)://`, default `images/blog1.svg` |
+| author | String | optional, max 50 characters, default `Nextora Team` |
+| createdAt, updatedAt | Date | added automatically |
+
+## Endpoints
 
 | Method | URL | Description | Success | Errors |
 |--------|-----|-------------|---------|--------|
 | GET | /api/blogs | List all blogs | 200 | - |
-| GET | /api/blogs/:id | Get one blog | 200 | 404 if missing |
-| POST | /api/blogs | Create a blog | 201 | 400 if invalid |
+| GET | /api/blogs/:id | Get one blog | 200 | 404 missing, 400 bad id |
+| POST | /api/blogs | Create a blog | 201 | 400 validation failed |
 | PUT | /api/blogs/:id | Update a blog | 200 | 404 missing, 400 invalid |
-| DELETE | /api/blogs/:id | Delete a blog | 200 | 404 if missing |
-
-JSON body for POST and PUT:
-
-```json
-{ "title": "New Post", "description": "Short summary", "image": "images/blog1.svg" }
-```
-
-`image` is optional.
+| DELETE | /api/blogs/:id | Delete a blog | 200 | 404 missing, 400 bad id |
 
 ## Try it with curl
 
 ```bash
 curl http://localhost:3000/api/blogs
-curl -X POST http://localhost:3000/api/blogs -H "Content-Type: application/json" -d '{"title":"New Post","description":"Short summary"}'
-curl -X PUT http://localhost:3000/api/blogs/1 -H "Content-Type: application/json" -d '{"title":"Updated","description":"Updated text"}'
-curl -X DELETE http://localhost:3000/api/blogs/2
-curl -i http://localhost:3000/api/blogs/999   # 404
+curl -X POST http://localhost:3000/api/blogs -H "Content-Type: application/json" -d '{"title":"New Post","description":"A short summary of the post"}'
+curl -X POST http://localhost:3000/api/blogs -H "Content-Type: application/json" -d '{"title":"A"}'   # 400 with error details
 ```
 
 ## Decisions I made
 
-- In-memory array instead of a database, to keep Task 02 simple (data resets on restart).
-- Resource is `blogs` so the API is actually used by the blog page.
-- PUT replaces title and description, so both are required.
-- Missing records return 404, invalid input 400, create returns 201; errors are JSON.
-- CORS headers are added so the site on Live Server can call the API on port 3000.
+- MongoDB with Mongoose, because it matches the MERN stack I am learning and I can define a schema with rules.
+- Validation happens twice: in the browser form (required, min/max length) and in the API through the Mongoose schema, so bad data never reaches the database.
+- The API only accepts the fields in the schema (`title`, `description`, `image`, `author`), everything else is ignored.
+- Image is chosen from the project's images instead of free upload, to keep the app small.
+- Missing records return 404, invalid input or invalid id returns 400, create returns 201, and errors are always JSON.

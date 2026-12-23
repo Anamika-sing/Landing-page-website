@@ -1,14 +1,12 @@
 {
   "name": "nextora-api",
-  "version": "1.0.0",
-  "description": " REST API with Express for the Nextora project (blogs resource)",
+  "version": "2.0.0",
+  "description": "Nextora REST API with Express and MongoDB (Task 02 + Task 03)",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
+  "scripts": { "start": "node server.js" },
   "license": "ISC",
   "dependencies": {
     "express": "^4.19.2",
-    "server": "^1.0.42"
+    "mongoose": "^8.5.1"
   }
 }
