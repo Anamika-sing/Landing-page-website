@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-// Schema for one blog post
+// Schema for one blog post. Every blog belongs to one user (owner).
 const blogSchema = new mongoose.Schema(
   {
     title: {
@@ -26,19 +26,27 @@ const blogSchema = new mongoose.Schema(
         "Image must be an images/ path or a full http(s) URL",
       ],
     },
+    // Name of the owner, copied from the account when the blog is created
     author: {
       type: String,
       trim: true,
       default: "Nextora Team",
       maxlength: [50, "Author must be at most 50 characters"],
     },
+    // The signed-in user who created this blog
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: [true, "Owner is required"],
+      index: true,
+    },
   },
   {
-    timestamps: true, // adds createdAt and updatedAt
+    timestamps: true,
     toJSON: {
       versionKey: false,
       transform: (doc, ret) => {
-        ret.id = ret._id; // send "id" instead of "_id"
+        ret.id = ret._id;
         delete ret._id;
       },
     },

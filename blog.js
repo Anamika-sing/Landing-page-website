@@ -1,6 +1,9 @@
-// Loads blog cards from the Express API (server/). If the API is not running,
+// Loads blog cards from the Express API. If the API is not running,
 // the static cards already in blog.html stay as they are.
-const API_BASE = location.port === "3000" ? "" : "http://localhost:3000";
+const isLocalDev =
+  (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
+  location.port !== "3000";
+const API_BASE = isLocalDev ? "http://localhost:3000" : "";
 
 async function loadBlogs() {
   const grid = document.getElementById("blogGrid");

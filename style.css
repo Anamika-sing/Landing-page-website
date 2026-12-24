@@ -599,7 +599,6 @@ margin:0 0 25px;
 }
 
 
-
 .admin-page{
 width:70%;
 margin:80px auto;
@@ -615,6 +614,12 @@ margin-bottom:10px;
 .admin-page > p{
 color:#666;
 margin-bottom:40px;
+}
+
+.welcome{
+align-self:center;
+color:#1f5e55;
+font-weight:600;
 }
 
 .admin-form{
@@ -703,10 +708,6 @@ color:#666;
 font-size:15px;
 }
 
-.admin-item small{
-color:#999;
-}
-
 .item-actions{
 display:flex;
 gap:10px;
@@ -729,6 +730,10 @@ background:#1f5e55;
 background:#ff7a3d;
 }
 
+.login{
+text-decoration:none;
+}
+
 @media(max-width:992px){
 .admin-page{
 width:90%;
@@ -737,4 +742,46 @@ width:90%;
 flex-direction:column;
 align-items:flex-start;
 }
+}
+
+
+.form-container{
+width:90%;
+max-width:420px;
+margin:80px auto;
+background:#fff;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.form-container h2{
+color:#1f5e55;
+margin-bottom:25px;
+font-size:32px;
+}
+
+.form-container p{
+color:#666;
+}
+
+.form-container a{
+color:#ff7a3d;
+font-weight:600;
+}
+
+.auth-message{
+min-height:22px;
+color:#c0392b;
+font-size:15px;
+}
+
+.back-home{
+display:block;
+text-align:center;
+margin-top:20px;
+color:#1f5e55;
+text-decoration:none;
+font-weight:600;
 }

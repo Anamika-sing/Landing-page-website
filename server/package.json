@@ -1,12 +1,14 @@
 {
   "name": "nextora-api",
-  "version": "2.0.0",
-  "description": "Nextora REST API with Express and MongoDB (Task 02 + Task 03)",
+  "version": "3.0.0",
+  "description": "Nextora: Express + MongoDB API with login (hashed passwords, JWT) and per-user data",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.5.1"
   }
 }

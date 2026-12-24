@@ -1,6 +1,14 @@
-// Admin page: reads and writes blogs through the Express API
-const API_BASE = location.port === "3000" ? "" : "http://localhost:3000";
+// "My Blogs" page: only for signed-in users, shows and changes only their own blogs
+const isLocalDev =
+  (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
+  location.port !== "3000";
+const API_BASE = isLocalDev ? "http://localhost:3000" : "";
 const API = API_BASE + "/api/blogs";
+
+const token = localStorage.getItem("nextoraToken");
+if (!token) {
+  window.location.href = "login.html"; // not signed in
+}
 
 const form = document.getElementById("blogForm");
 const list = document.getElementById("blogList");
@@ -10,6 +18,25 @@ const saveBtn = document.getElementById("saveBtn");
 const cancelBtn = document.getElementById("cancelEdit");
 
 let editingId = null;
+
+function logout() {
+  localStorage.removeItem("nextoraToken");
+  localStorage.removeItem("nextoraUser");
+  window.location.href = "login.html";
+}
+
+// fetch with the login token attached; a 401 means the session ended
+async function api(url, options = {}) {
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+  });
+  if (res.status === 401) logout();
+  return res;
+}
 
 function showMessage(text, ok) {
   message.textContent = text;
@@ -28,7 +55,7 @@ function renderList(blogs) {
   list.innerHTML = "";
 
   if (!blogs.length) {
-    list.textContent = "No blogs yet. Add your first one above.";
+    list.textContent = "You have no blogs yet. Add your first one above.";
     return;
   }
 
@@ -41,9 +68,7 @@ function renderList(blogs) {
     h3.textContent = b.title;
     const p = document.createElement("p");
     p.textContent = b.description;
-    const small = document.createElement("small");
-    small.textContent = "By " + b.author;
-    info.append(h3, p, small);
+    info.append(h3, p);
 
     const actions = document.createElement("div");
     actions.className = "item-actions";
@@ -66,12 +91,12 @@ function renderList(blogs) {
 
 async function loadBlogs() {
   try {
-    const res = await fetch(API);
+    const res = await api(API + "/mine");
     if (!res.ok) throw new Error("API error");
     renderList(await res.json());
   } catch (err) {
     list.textContent = "";
-    showMessage("Cannot reach the API. Start the server (npm start inside /server).", false);
+    showMessage("Cannot reach the server. Please try again.", false);
   }
 }
 
@@ -80,7 +105,6 @@ function startEdit(blog) {
   document.getElementById("title").value = blog.title;
   document.getElementById("description").value = blog.description;
   document.getElementById("image").value = blog.image;
-  document.getElementById("author").value = blog.author || "";
   formTitle.textContent = "Edit Blog";
   saveBtn.textContent = "Update Blog";
   cancelBtn.hidden = false;
@@ -91,7 +115,7 @@ function startEdit(blog) {
 async function deleteBlog(id) {
   if (!confirm("Delete this blog?")) return;
   try {
-    const res = await fetch(API + "/" + id, { method: "DELETE" });
+    const res = await api(API + "/" + id, { method: "DELETE" });
     if (!res.ok) throw new Error();
     if (editingId === id) resetForm();
     loadBlogs();
@@ -107,13 +131,11 @@ form.addEventListener("submit", async (e) => {
     title: document.getElementById("title").value,
     description: document.getElementById("description").value,
     image: document.getElementById("image").value,
-    author: document.getElementById("author").value || undefined,
   };
 
   try {
-    const res = await fetch(editingId ? API + "/" + editingId : API, {
+    const res = await api(editingId ? API + "/" + editingId : API, {
       method: editingId ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
     const data = await res.json();
@@ -127,7 +149,7 @@ form.addEventListener("submit", async (e) => {
     resetForm();
     loadBlogs();
   } catch (err) {
-    showMessage("Cannot reach the API. Is the server running?", false);
+    showMessage("Cannot reach the server. Please try again.", false);
   }
 });
 
@@ -136,4 +158,15 @@ cancelBtn.addEventListener("click", () => {
   showMessage("", true);
 });
 
-document.addEventListener("DOMContentLoaded", loadBlogs);
+document.getElementById("logoutBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  logout();
+});
+
+if (token) {
+  try {
+    const user = JSON.parse(localStorage.getItem("nextoraUser"));
+    document.getElementById("welcome").textContent = user ? "Hi, " + user.name : "";
+  } catch (err) {}
+  document.addEventListener("DOMContentLoaded", loadBlogs);
+}
