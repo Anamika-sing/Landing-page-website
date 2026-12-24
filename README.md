@@ -2,7 +2,7 @@
 
 Website (HTML, CSS, JavaScript) with a full-stack app: users **sign up and log in**, and manage **their own blogs** stored in **MongoDB**. Built with Express and Mongoose.
 
-**Live URL:** `PASTE-YOUR-RENDER-LINK-HERE`
+**Live URL:** `https://landing-page-website-brqa.onrender.com/`
 
 > The free hosting goes to sleep when nobody visits for a while. The first load can take about a minute.
 
